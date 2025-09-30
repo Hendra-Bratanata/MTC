@@ -1,0 +1,1355 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MTC Machine Monitoring System</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #3498db;
+            --success-color: #27ae60;
+            --warning-color: #f39c12;
+            --danger-color: #e74c3c;
+            --light-bg: #ecf0f1;
+            --card-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--light-bg);
+            color: var(--primary-color);
+        }
+
+        .navbar {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            box-shadow: var(--card-shadow);
+        }
+
+        .hero-section {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 3rem 0;
+            margin-bottom: 2rem;
+        }
+
+        .machine-card {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+            margin-bottom: 2rem;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            overflow: hidden;
+            border: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .machine-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+        }
+
+        .card-header-custom {
+            background: linear-gradient(135deg, var(--secondary-color), #5dade2);
+            color: white;
+            padding: 1.25rem 1.5rem;
+            font-weight: 600;
+            border: none;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card-header-custom::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            animation: shimmer 3s infinite;
+        }
+
+        @keyframes shimmer {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .metric-box {
+            background: linear-gradient(145deg, #f8f9fa, #e9ecef);
+            border-radius: 12px;
+            padding: 1rem;
+            margin-bottom: 1rem;
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .metric-box::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--secondary-color), var(--success-color));
+            border-radius: 12px 12px 0 0;
+        }
+
+        .metric-value {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 0.25rem;
+        }
+
+        .metric-label {
+            font-size: 0.8rem;
+            color: #6c757d;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .machine-status {
+            display: inline-flex;
+            align-items: center;
+            padding: 0.4rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .status-excellent { background: linear-gradient(135deg, #d4edda, #c3e6cb); color: #155724; }
+        .status-good { background: linear-gradient(135deg, #fff3cd, #ffeaa7); color: #856404; }
+        .status-warning { background: linear-gradient(135deg, #f8d7da, #f5c6cb); color: #721c24; }
+
+        .recent-issues {
+            background: #f8f9fa;
+            border-radius: 12px;
+            padding: 1rem;
+            border-left: 4px solid var(--warning-color);
+        }
+
+        .issues-table {
+            font-size: 0.8rem;
+        }
+
+        .issues-table th {
+            background: var(--light-bg);
+            font-weight: 600;
+            border: none;
+            padding: 0.5rem;
+        }
+
+        .issues-table td {
+            padding: 0.4rem 0.5rem;
+            vertical-align: middle;
+        }
+
+        .progress-container {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .progress-label {
+            font-size: 0.8rem;
+            color: #6c757d;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+
+        .progress-custom {
+            height: 12px;
+            border-radius: 6px;
+            background: #e9ecef;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            border-radius: 6px;
+            transition: width 0.6s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .progress-bar::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            bottom: 0;
+            right: 0;
+            background: linear-gradient(
+                45deg,
+                rgba(255, 255, 255, 0.2) 25%,
+                transparent 25%,
+                transparent 50%,
+                rgba(255, 255, 255, 0.2) 50%,
+                rgba(255, 255, 255, 0.2) 75%,
+                transparent 75%,
+                transparent
+            );
+            background-size: 30px 30px;
+            animation: progress-stripes 1s linear infinite;
+        }
+
+        @keyframes progress-stripes {
+            0% { background-position: 0 0; }
+            100% { background-position: 30px 30px; }
+        }
+
+        .printing-header { background: linear-gradient(135deg, #e74c3c, #ec7063); }
+        .laminasi-header { background: linear-gradient(135deg, #27ae60, #58d68d); }
+        .inspection-header { background: linear-gradient(135deg, #f39c12, #f5b041); }
+        .bagmaking-header { background: linear-gradient(135deg, #9b59b6, #bb8fce); }
+        .slitting-header { background: linear-gradient(135deg, #34495e, #5d6d7e); }
+        .rewind-header { background: linear-gradient(135deg, #16a085, #48c9b0); }
+        .lain-header { background: linear-gradient(135deg, #95a5a6, #bdc3c7); }
+
+        .stat-card {
+            background: white;
+            border-radius: 10px;
+            padding: 1.5rem;
+            text-align: center;
+            box-shadow: var(--card-shadow);
+            margin-bottom: 1rem;
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            color: #7f8c8d;
+            font-size: 0.9rem;
+        }
+
+        .badge-custom {
+            font-size: 0.8rem;
+            padding: 0.4rem 0.8rem;
+        }
+
+        .table-custom {
+            font-size: 0.9rem;
+        }
+
+        .table-custom th {
+            background-color: var(--light-bg);
+            font-weight: 600;
+            border: none;
+        }
+
+        .progress-custom {
+            height: 8px;
+            border-radius: 4px;
+        }
+
+        .filter-section {
+            background: white;
+            border-radius: 10px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+            box-shadow: var(--card-shadow);
+        }
+
+        .category-section {
+            margin-bottom: 3rem;
+        }
+
+        .section-title {
+            color: var(--primary-color);
+            font-weight: bold;
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 3px solid var(--secondary-color);
+        }
+
+        .machine-item {
+            padding: 1rem;
+            border-left: 4px solid var(--secondary-color);
+            margin-bottom: 1rem;
+            background: white;
+            border-radius: 0 8px 8px 0;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .downtime-high { color: var(--danger-color); font-weight: bold; }
+        .downtime-medium { color: var(--warning-color); font-weight: bold; }
+        .downtime-low { color: var(--success-color); font-weight: bold; }
+
+        .loading {
+            display: none;
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .spinner-border {
+            width: 3rem;
+            height: 3rem;
+        }
+
+        @media (max-width: 768px) {
+            .hero-section {
+                padding: 2rem 0;
+            }
+            
+            .stat-card {
+                margin-bottom: 0.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <i class="fas fa-cogs me-2"></i>
+                MTC Machine Monitoring
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#overview">Overview</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#printing">Printing</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#laminasi">Laminasi</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#inspection">Inspection</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#bagmaking">Bag Making</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#slitting">Slitting</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#rewind">Rewind</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-8">
+                    <h1 class="display-4 fw-bold mb-3">
+                        <i class="fas fa-chart-line me-3"></i>
+                        Machine Monitoring System
+                    </h1>
+                    <p class="lead mb-4">
+                        Real-time monitoring and analysis of machine performance, downtime tracking, and maintenance management for optimal production efficiency.
+                    </p>
+                    <div class="d-flex flex-wrap gap-2 mb-4">
+                        <span class="badge bg-light text-dark p-2">
+                            <i class="fas fa-calendar me-1"></i>
+                            Agustus 2025
+                        </span>
+                        <span class="badge bg-light text-dark p-2">
+                            <i class="fas fa-tools me-1"></i>
+                            27 Machines
+                        </span>
+                        <span class="badge bg-light text-dark p-2">
+                            <i class="fas fa-clock me-1"></i>
+                            228 Work Orders
+                        </span>
+                    </div>
+                    
+                    <!-- File Browser and Analysis Section -->
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="dropdown">
+                                <button class="btn btn-light dropdown-toggle w-100" type="button" id="fileDropdown" data-bs-toggle="dropdown" aria-expanded="false">
+                                    <i class="fas fa-folder-open me-2"></i>
+                                    Browse Excel Files
+                                </button>
+                                <ul class="dropdown-menu w-100" aria-labelledby="fileDropdown" id="fileList">
+                                    <li><span class="dropdown-item-text">Loading files...</span></li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <button class="btn btn-warning w-100" onclick="analyzeSelectedFile()">
+                                <i class="fas fa-chart-bar me-2"></i>
+                                Analisa File
+                            </button>
+                        </div>
+                    </div>
+                    <div class="mt-2">
+                        <small class="text-white-50">
+                            <i class="fas fa-info-circle me-1"></i>
+                            File terpilih: <span id="selectedFileName">Belum memilih file</span>
+                        </small>
+                    </div>
+                </div>
+                <div class="col-lg-4 text-center">
+                    <i class="fas fa-industry" style="font-size: 8rem; opacity: 0.3;"></i>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="container">
+        <!-- Loading Spinner -->
+        <div class="loading" id="loading">
+            <div class="spinner-border text-primary" role="status">
+                <span class="visually-hidden">Loading...</span>
+            </div>
+            <p class="mt-2">Memuat data...</p>
+        </div>
+
+        <!-- Overview Statistics -->
+        <section id="overview" class="mb-5">
+            <h2 class="section-title">
+                <i class="fas fa-tachometer-alt me-2"></i>
+                Overview Statistik
+            </h2>
+            <div class="row" id="overviewStats">
+                <!-- Stats will be populated by JavaScript -->
+            </div>
+        </section>
+
+        <!-- Filter Section -->
+        <div class="filter-section">
+            <h5><i class="fas fa-filter me-2"></i>Filter Data</h5>
+            <div class="row">
+                <div class="col-md-3">
+                    <select class="form-select" id="categoryFilter">
+                        <option value="">Semua Kategori</option>
+                        <option value="printing">Printing</option>
+                        <option value="laminasi">Laminasi</option>
+                        <option value="inspection">Inspection</option>
+                        <option value="bagmaking">Bag Making</option>
+                        <option value="slitting">Slitting</option>
+                        <option value="rewind">Rewind</option>
+                    </select>
+                </div>
+                <div class="col-md-3">
+                    <select class="form-select" id="downtimeFilter">
+                        <option value="">Semua Downtime</option>
+                        <option value="high">Downtime Tinggi (> 100 menit)</option>
+                        <option value="medium">Downtime Sedang (20-100 menit)</option>
+                        <option value="low">Downtime Rendah (< 20 menit)</option>
+                    </select>
+                </div>
+                <div class="col-md-3">
+                    <select class="form-select" id="statusFilter">
+                        <option value="">Semua Status</option>
+                        <option value="Berhenti">Berhenti</option>
+                        <option value="Persiapan">Persiapan</option>
+                        <option value="Tetap Jalan">Tetap Jalan</option>
+                    </select>
+                </div>
+                <div class="col-md-3">
+                    <button class="btn btn-primary w-100" onclick="applyFilters()">
+                        <i class="fas fa-search me-2"></i>Terapkan Filter
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Machine Categories -->
+        <div id="machineCategories">
+            <!-- Categories will be populated by JavaScript -->
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-4 mt-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6">
+                    <h6>MTC Machine Monitoring System</h6>
+                    <p class="mb-0">© 2025 All rights reserved.</p>
+                </div>
+                <div class="col-md-6 text-end">
+                    <p class="mb-0">
+                        <i class="fas fa-database me-1"></i>
+                        Data source: data.json
+                    </p>
+                    <p class="mb-0">
+                        <i class="fas fa-clock me-1"></i>
+                        Last updated: <span id="lastUpdated"></span>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        let machineData = null;
+        let filteredData = null;
+
+        // Machine categories configuration
+        const categories = {
+            printing: {
+                name: 'Printing',
+                icon: 'fas fa-print',
+                class: 'printing-header',
+                machines: ['Pinting 1 WDL', 'Pinting 2 WDL', 'Pinting 3 Bobst', 'Pinting 4 FUJI']
+            },
+            laminasi: {
+                name: 'Laminasi',
+                icon: 'fas fa-layer-group',
+                class: 'laminasi-header',
+                machines: ['Dry 1 WDL', 'Dry 2 WDL', 'Dry 3 Bobst', 'Dry 4 Bobst', 'Dry 5 OLY', 'Extrusion iMac']
+            },
+            inspection: {
+                name: 'Inspection',
+                icon: 'fas fa-search',
+                class: 'inspection-header',
+                machines: ['Inspection 1 iMac', 'Inspection 2 iMac']
+            },
+            bagmaking: {
+                name: 'Bag Making',
+                icon: 'fas fa-shopping-bag',
+                class: 'bagmaking-header',
+                machines: ['Bag Making 1 FBZ', 'Bag Making 2 FBZ', 'Bag Making 3 ZhouTai']
+            },
+            slitting: {
+                name: 'Slitting',
+                icon: 'fas fa-cut',
+                class: 'slitting-header',
+                machines: ['Slitting 1 iMac', 'Slitting 2 iMac', 'Slitting 3 iMac', 'Slitting 4 iMac', 'Slitting 5 iMac', 'Slitting 6 iMac', 'Slitting 7 HGH']
+            },
+            rewind: {
+                name: 'Rewind',
+                icon: 'fas fa-undo',
+                class: 'rewind-header',
+                machines: ['Rewind 1 iMac', 'Rewind 2 iMac', 'Rewind 3 iMac', 'Rewind 4 iMac']
+            }
+        };
+
+        // Convert hours to days and hours format
+        function convertHoursToDaysHours(hours) {
+            if (hours <= 0) return '0 jam';
+            
+            const days = Math.floor(hours / 24);
+            const remainingHours = hours % 24;
+            
+            if (days > 0 && remainingHours > 0) {
+                return days + ' h ' + remainingHours + ' j';
+            } else if (days > 0) {
+                return days + ' h';
+            } else {
+                return remainingHours + ' j';
+            }
+        }
+
+        // Load data from JSON file
+        async function loadData() {
+            try {
+                // Show loading indicator
+                document.getElementById('loading').style.display = 'block';
+                document.getElementById('loading').innerHTML = `
+                    <div class="spinner-border text-primary" role="status">
+                        <span class="visually-hidden">Loading...</span>
+                    </div>
+                    <p class="mt-2">Memuat data monitoring mesin...</p>
+                `;
+                
+                console.log('Loading data from data.json...');
+                
+                // Add cache-busting parameter to ensure fresh data
+                const timestamp = new Date().getTime();
+                const response = await fetch(`data.json?t=${timestamp}`);
+                
+                if (!response.ok) {
+                    throw new Error(`HTTP error! status: ${response.status}`);
+                }
+                
+                const data = await response.json();
+                console.log('Data loaded successfully:', data);
+                
+                // Store the data
+                machineData = data;
+                filteredData = JSON.parse(JSON.stringify(machineData)); // Deep copy
+                
+                // Hide loading indicator
+                document.getElementById('loading').style.display = 'none';
+                
+                // Update last updated time with current timestamp
+                const now = new Date();
+                document.getElementById('lastUpdated').textContent = now.toLocaleString('id-ID');
+                
+                // Update hero section badges with current data
+                updateHeroBadges();
+                
+                // Render the dashboard
+                renderOverview();
+                renderCategories();
+                
+                console.log('Dashboard rendered successfully');
+                
+            } catch (error) {
+                console.error('Error loading data:', error);
+                
+                // Show detailed error message
+                document.getElementById('loading').innerHTML = `
+                    <div class="alert alert-danger">
+                        <i class="fas fa-exclamation-triangle me-2"></i>
+                        <strong>Gagal memuat data!</strong><br>
+                        Error: ${error.message}<br>
+                        Silakan periksa:<br>
+                        1. Koneksi internet<br>
+                        2. File data.json ada di C:\\xampp\\htdocs\\MTC\\<br>
+                        3. Permission file<br>
+                        <button class="btn btn-outline-danger btn-sm mt-2" onclick="location.reload()">
+                            <i class="fas fa-redo me-1"></i>Coba Lagi
+                        </button>
+                    </div>
+                `;
+                document.getElementById('loading').style.display = 'block';
+            }
+        }
+
+        // Update hero section badges with current data
+        function updateHeroBadges() {
+            if (!machineData || !machineData.sheets) {
+                return;
+            }
+
+            // Calculate current statistics
+            let totalMachines = 0;
+            let totalWO = 0;
+            let totalDTC = 0;
+            let totalDT = 0;
+            let monthYear = "";
+
+            // Get month/year from data
+            if (machineData.metadata && machineData.metadata.source_file) {
+                // Extract from source file name (e.g., "06_WO_Mesin_Juni.xlsx")
+                const sourceFile = machineData.metadata.source_file;
+                const match = sourceFile.match(/(\d+)_WO_Mesin_(\w+)\.xlsx/);
+                if (match) {
+                    const monthNames = {
+                        'Januari': 'Januari', 'Februari': 'Februari', 'Maret': 'Maret', 'April': 'April',
+                        'Mei': 'Mei', 'Juni': 'Juni', 'Juli': 'Juli', 'Agustus': 'Agustus',
+                        'September': 'September', 'Oktober': 'Oktober', 'November': 'November', 'Desember': 'Desember'
+                    };
+                    const month = monthNames[match[2]] || match[2];
+                    monthYear = month + " 2025";
+                }
+            }
+
+            // If not found in metadata, get from first sheet
+            if (!monthYear && machineData.sheets.length > 0) {
+                const firstSheet = machineData.sheets[0];
+                if (firstSheet.month_year) {
+                    // Clean up the month_year string (remove ": " prefix)
+                    monthYear = firstSheet.month_year.replace(/^:\s*/, '');
+                }
+            }
+
+            // Calculate statistics
+            machineData.sheets.forEach(sheet => {
+                if (sheet.total_wo > 0) {
+                    totalMachines++;
+                    totalWO += sheet.total_wo;
+                    totalDTC += sheet.total_dtc;
+                    totalDT += sheet.total_dt;
+                }
+            });
+
+            // Update badges in hero section
+            const badges = document.querySelector('.hero-section .d-flex.flex-wrap.gap-2');
+            if (badges) {
+                badges.innerHTML = `
+                    <span class="badge bg-light text-dark p-2">
+                        <i class="fas fa-calendar me-1"></i>
+                        ${monthYear || new Date().toLocaleDateString('id-ID', { month: 'long', year: 'numeric' })}
+                    </span>
+                    <span class="badge bg-light text-dark p-2">
+                        <i class="fas fa-tools me-1"></i>
+                        ${totalMachines} Machines
+                    </span>
+                    <span class="badge bg-light text-dark p-2">
+                        <i class="fas fa-clock me-1"></i>
+                        ${totalWO} Work Orders
+                    </span>
+                    <span class="badge bg-light text-dark p-2">
+                        <i class="fas fa-exclamation-triangle me-1"></i>
+                        ${totalDTC} DTC
+                    </span>
+                    <span class="badge bg-light text-dark p-2">
+                        <i class="fas fa-hourglass-half me-1"></i>
+                        ${Math.round(totalDTC > 0 ? totalDT / totalDTC : 0)} menit avg DT
+                    </span>
+                `;
+            }
+        }
+
+        // Render overview statistics
+        function renderOverview() {
+            const stats = calculateOverviewStats();
+            const statsContainer = document.getElementById('overviewStats');
+            
+            statsContainer.innerHTML = `
+                <div class="col-md-2">
+                    <div class="stat-card">
+                        <div class="stat-number text-primary">${stats.totalMachines}</div>
+                        <div class="stat-label">Total Mesin</div>
+                    </div>
+                </div>
+                <div class="col-md-2">
+                    <div class="stat-card">
+                        <div class="stat-number text-warning">${stats.totalWO}</div>
+                        <div class="stat-label">Total WO</div>
+                    </div>
+                </div>
+                <div class="col-md-2">
+                    <div class="stat-card">
+                        <div class="stat-number text-danger">${stats.totalDTC}</div>
+                        <div class="stat-label">Total DTC</div>
+                    </div>
+                </div>
+                <div class="col-md-2">
+                    <div class="stat-card">
+                        <div class="stat-number text-info">${Math.round(stats.avgDT)} menit</div>
+                        <div class="stat-label">Avg DT</div>
+                    </div>
+                </div>
+                <div class="col-md-2">
+                    <div class="stat-card">
+                        <div class="stat-number text-success">${Math.round(stats.avgMTBF)} jam</div>
+                        <div class="stat-label">Avg MTBF</div>
+                    </div>
+                </div>
+                <div class="col-md-2">
+                    <div class="stat-card">
+                        <div class="stat-number text-info">720 jam</div>
+                        <div class="stat-label">Total Operation Time</div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Calculate overview statistics
+        function calculateOverviewStats() {
+            let totalMachines = 0;
+            let totalWO = 0;
+            let totalDTC = 0;
+            let totalDT = 0;
+            let totalMTBF = 0;
+            let totalMTTR = 0;
+            let machinesWithFailures = 0;
+
+            filteredData.sheets.forEach(sheet => {
+                if (sheet.total_wo > 0) {
+                    totalMachines++;
+                    totalWO += sheet.total_wo;
+                    totalDTC += sheet.total_dtc;
+                    totalDT += sheet.total_dt;
+                    
+                    // Add MTBF and MTTR if available
+                    if (sheet.mtbf && sheet.total_dtc > 0) {
+                        totalMTBF += sheet.mtbf;
+                        totalMTTR += sheet.mttr;
+                        machinesWithFailures++;
+                    }
+                }
+            });
+
+            return {
+                totalMachines,
+                totalWO,
+                totalDTC,
+                avgDT: totalDTC > 0 ? totalDT / totalDTC : 0,
+                avgMTBF: machinesWithFailures > 0 ? totalMTBF / machinesWithFailures : 999.99,
+                avgMTTR: machinesWithFailures > 0 ? totalMTTR / machinesWithFailures : 0
+            };
+        }
+
+        // Render machine categories
+        function renderCategories() {
+            const container = document.getElementById('machineCategories');
+            container.innerHTML = '';
+
+            Object.keys(categories).forEach(categoryKey => {
+                const category = categories[categoryKey];
+                const categoryMachines = filteredData.sheets.filter(sheet => 
+                    category.machines.includes(sheet.name)
+                );
+
+                if (categoryMachines.length > 0) {
+                    const categoryHTML = createCategoryHTML(categoryKey, category, categoryMachines);
+                    container.innerHTML += categoryHTML;
+                }
+            });
+        }
+
+        // Create HTML for a category
+        function createCategoryHTML(categoryKey, category, machines) {
+            const categoryStats = calculateCategoryStats(machines);
+            
+            return `
+                <div class="category-section" id="${categoryKey}">
+                    <h2 class="section-title">
+                        <i class="${category.icon} me-2"></i>
+                        ${category.name}
+                        <span class="badge bg-secondary ms-2">${machines.length} Mesin</span>
+                    </h2>
+                    
+                    <div class="row mb-3">
+                        <div class="col-md-3">
+                            <div class="stat-card">
+                                <div class="stat-number text-primary">${categoryStats.totalWO}</div>
+                                <div class="stat-label">Total WO</div>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="stat-card">
+                                <div class="stat-number text-danger">${categoryStats.totalDTC}</div>
+                                <div class="stat-label">Total DTC</div>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="stat-card">
+                                <div class="stat-number text-warning">${categoryStats.totalDT} menit</div>
+                                <div class="stat-label">Total Downtime</div>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="stat-card">
+                                <div class="stat-number text-info">${Math.round(categoryStats.avgDT)} menit</div>
+                                <div class="stat-label">Rata-rata DT</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        ${machines.map(machine => createMachineCard(machine, category.class)).join('')}
+                    </div>
+                </div>
+            `;
+        }
+
+        // Calculate category statistics
+        function calculateCategoryStats(machines) {
+            let totalWO = 0;
+            let totalDTC = 0;
+            let totalDT = 0;
+
+            machines.forEach(machine => {
+                totalWO += machine.total_wo;
+                totalDTC += machine.total_dtc;
+                totalDT += machine.total_dt;
+            });
+
+            return {
+                totalWO,
+                totalDTC,
+                totalDT,
+                avgDT: totalDTC > 0 ? totalDT / totalDTC : 0
+            };
+        }
+
+        // Create HTML for a machine card
+        function createMachineCard(machine, headerClass) {
+            const downtimeClass = getDowntimeClass(machine.avg_dt);
+            const recentIssues = machine.data.slice(0, 3).filter(item => item.jenis_kerusakan);
+            
+            // Determine status based on downtime
+            let statusClass = 'status-excellent';
+            let statusText = 'Excellent';
+            let statusIcon = 'fas fa-check-circle';
+            
+            if (machine.avg_dt > 100) {
+                statusClass = 'status-warning';
+                statusText = 'Needs Attention';
+                statusIcon = 'fas fa-exclamation-triangle';
+            } else if (machine.avg_dt > 20) {
+                statusClass = 'status-good';
+                statusText = 'Good';
+                statusIcon = 'fas fa-info-circle';
+            }
+            
+            // MTBF display
+            const mtbfDisplay = machine.mtbf && machine.total_dtc > 0 ? 
+                `<div class="col-6">
+                    <div class="metric-box">
+                        <div class="metric-value text-success">${machine.mtbf_formatted || convertHoursToDaysHours(machine.mtbf)}</div>
+                        <div class="metric-label">MTBF</div>
+                    </div>
+                </div>` : '';
+            
+            const availabilityDisplay = machine.availability !== undefined ? 
+                `<div class="col-6">
+                    <div class="metric-box">
+                        <div class="metric-value ${machine.availability >= 95 ? 'text-success' : machine.availability >= 85 ? 'text-warning' : 'text-danger'}">${machine.availability}%</div>
+                        <div class="metric-label">Availability</div>
+                    </div>
+                </div>` : '';
+            
+            return `
+                <div class="col-lg-6">
+                    <div class="machine-card">
+                        <div class="card-header-custom ${headerClass}">
+                            <div class="d-flex justify-content-between align-items-center position-relative z-2">
+                                <div>
+                                    <h5 class="mb-1 fw-bold">${machine.name}</h5>
+                                    <small class="opacity-75">${machine.machine_name}</small>
+                                </div>
+                                <div class="text-end">
+                                    <div class="machine-status ${statusClass} mb-2">
+                                        <i class="${statusIcon} me-1"></i>
+                                        ${statusText}
+                                    </div>
+                                    <div class="d-flex gap-1">
+                                        <div class="badge bg-white bg-opacity-25 text-white badge-custom">${machine.total_wo} WO</div>
+                                        <div class="badge bg-white bg-opacity-25 text-white badge-custom">${machine.total_dtc} DTC</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-body p-4">
+                            <!-- Key Metrics Row -->
+                            <div class="row mb-4">
+                                <div class="col-6">
+                                    <div class="metric-box">
+                                        <div class="metric-value ${downtimeClass}">${machine.total_dt}</div>
+                                        <div class="metric-label">Total Downtime (menit)</div>
+                                    </div>
+                                </div>
+                                <div class="col-6">
+                                    <div class="metric-box">
+                                        <div class="metric-value ${downtimeClass}">${Math.round(machine.avg_dt)}</div>
+                                        <div class="metric-label">Rata-rata DT (menit)</div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- MTBF and Availability Row -->
+                            ${mtbfDisplay || availabilityDisplay ? `
+                            <div class="row mb-4">
+                                ${mtbfDisplay}
+                                ${availabilityDisplay}
+                            </div>
+                            ` : ''}
+                            
+                            <!-- Progress Bar -->
+                            <div class="progress-container">
+                                <div class="progress-label">Downtime Level</div>
+                                <div class="progress-custom">
+                                    <div class="progress-bar ${getProgressBarClass(machine.avg_dt)}" 
+                                         style="width: ${Math.min(machine.avg_dt / 100 * 100, 100)}%"></div>
+                                </div>
+                                <small class="text-muted mt-1 d-block">${Math.round(machine.avg_dt)} menit rata-rata</small>
+                            </div>
+
+                            <!-- Recent Issues -->
+                            ${recentIssues.length > 0 ? `
+                                <div class="recent-issues mt-4">
+                                    <h6 class="mb-3 fw-bold">
+                                        <i class="fas fa-exclamation-circle me-2 text-warning"></i>
+                                        Isu Terkini
+                                    </h6>
+                                    <div class="table-responsive">
+                                        <table class="table issues-table mb-0">
+                                            <thead>
+                                                <tr>
+                                                    <th>Tanggal</th>
+                                                    <th>Kerusakan</th>
+                                                    <th>Durasi</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                ${recentIssues.map(issue => `
+                                                    <tr>
+                                                        <td>${formatDate(issue.tanggal)}</td>
+                                                        <td>${issue.jenis_kerusakan || '-'}</td>
+                                                        <td><span class="badge ${getDowntimeBadgeClass(issue.lama_waktu)}">${issue.lama_waktu || 0} menit</span></td>
+                                                    </tr>
+                                                `).join('')}
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            ` : `
+                                <div class="text-center py-3">
+                                    <i class="fas fa-check-circle text-success fa-2x mb-2"></i>
+                                    <p class="text-muted mb-0">Tidak ada isu terkini</p>
+                                    <small class="text-muted">Mesin beroperasi normal</small>
+                                </div>
+                            `}
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Get downtime CSS class
+        function getDowntimeClass(avgDt) {
+            if (avgDt > 100) return 'downtime-high';
+            if (avgDt > 20) return 'downtime-medium';
+            return 'downtime-low';
+        }
+
+        // Get progress bar CSS class
+        function getProgressBarClass(avgDt) {
+            if (avgDt > 100) return 'bg-danger';
+            if (avgDt > 20) return 'bg-warning';
+            return 'bg-success';
+        }
+
+        // Get downtime badge CSS class
+        function getDowntimeBadgeClass(duration) {
+            if (duration > 100) return 'bg-danger';
+            if (duration > 20) return 'bg-warning';
+            return 'bg-success';
+        }
+
+        // Format date from Excel serial number
+        function formatDate(excelDate) {
+            if (!excelDate) return '-';
+            const date = new Date((excelDate - 25569) * 86400 * 1000);
+            return date.toLocaleDateString('id-ID');
+        }
+
+        // Apply filters
+        function applyFilters() {
+            const categoryFilter = document.getElementById('categoryFilter').value;
+            const downtimeFilter = document.getElementById('downtimeFilter').value;
+            const statusFilter = document.getElementById('statusFilter').value;
+
+            // Start with original data
+            filteredData = JSON.parse(JSON.stringify(machineData));
+
+            // Apply category filter
+            if (categoryFilter) {
+                const categoryMachines = categories[categoryFilter].machines;
+                filteredData.sheets = filteredData.sheets.filter(sheet => 
+                    categoryMachines.includes(sheet.name)
+                );
+            }
+
+            // Apply downtime filter
+            if (downtimeFilter) {
+                filteredData.sheets = filteredData.sheets.filter(sheet => {
+                    const avgDt = sheet.avg_dt;
+                    if (downtimeFilter === 'high') return avgDt > 100;
+                    if (downtimeFilter === 'medium') return avgDt >= 20 && avgDt <= 100;
+                    if (downtimeFilter === 'low') return avgDt < 20;
+                    return true;
+                });
+            }
+
+            // Apply status filter (filter data within sheets)
+            if (statusFilter) {
+                filteredData.sheets = filteredData.sheets.map(sheet => {
+                    const filteredSheet = { ...sheet };
+                    filteredSheet.data = sheet.data.filter(item => 
+                        item.status_mesin === statusFilter
+                    );
+                    
+                    // Recalculate totals for filtered data
+                    filteredSheet.total_wo = filteredSheet.data.length;
+                    filteredSheet.total_dtc = filteredSheet.data.filter(item => 
+                        item.downtime > 0
+                    ).length;
+                    filteredSheet.total_dt = filteredSheet.data.reduce((sum, item) => 
+                        sum + (item.downtime || 0), 0
+                    );
+                    filteredSheet.avg_dt = filteredSheet.total_dtc > 0 ? 
+                        filteredSheet.total_dt / filteredSheet.total_dtc : 0;
+                    
+                    return filteredSheet;
+                }).filter(sheet => sheet.data.length > 0);
+            }
+
+            // Re-render the dashboard
+            renderOverview();
+            renderCategories();
+        }
+
+        // Initialize the dashboard when page loads
+        document.addEventListener('DOMContentLoaded', function() {
+            loadData();
+        });
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // File browser functionality
+        let selectedFile = null;
+        let availableFiles = [];
+
+        // Load file list from server
+        async function loadFileList() {
+            try {
+                // Simulate file listing - in real implementation, this would call a server endpoint
+                // For now, we'll use a predefined list based on the file structure
+                availableFiles = [
+                    'FILE/MTC_2024/1_WO_Mesin_Januari.xlsx',
+                    'FILE/MTC_2024/2_WO_Mesin_Februari.xlsx',
+                    'FILE/MTC_2024/3_WO_Mesin_Maret.xlsx',
+                    'FILE/MTC_2024/4_WO_Mesin_April.xlsx',
+                    'FILE/MTC_2024/5_WO_Mesin_Mei.xlsx',
+                    'FILE/MTC_2024/6_WO_Mesin_Juni.xlsx',
+                    'FILE/MTC_2024/7_WO_Mesin_Juli.xlsx',
+                    'FILE/MTC_2024/8_WO_Mesin_Agustus.xlsx',
+                    'FILE/MTC_2024/9_WO_Mesin_September.xlsx',
+                    'FILE/MTC_2024/10_WO_Mesin_Oktober.xlsx',
+                    'FILE/MTC_2024/11_WO_Mesin_November.xlsx',
+                    'FILE/MTC_2024/12_WO_Mesin_Desember.xlsx',
+                    'FILE/MTC_2025/01_WO_Mesin_Januari.xlsx',
+                    'FILE/MTC_2025/02_WO_Mesin_Februari.xlsx',
+                    'FILE/MTC_2025/03_WO_Mesin_Maret.xlsx',
+                    'FILE/MTC_2025/04_WO_Mesin_April.xlsx',
+                    'FILE/MTC_2025/05_WO_Mesin_Mei.xlsx',
+                    'FILE/MTC_2025/06_WO_Mesin_Juni.xlsx',
+                    'FILE/MTC_2025/07_WO_Mesin_Juli.xlsx',
+                    'FILE/MTC_2025/08_WO_Mesin_Agustus.xlsx',
+                    'FILE/MTC_2025/08_WO_Mesin_Agustus_(1).xlsx'
+                ];
+
+                renderFileList();
+            } catch (error) {
+                console.error('Error loading file list:', error);
+                document.getElementById('fileList').innerHTML = `
+                    <li><span class="dropdown-item-text text-danger">Gagal memuat daftar file</span></li>
+                `;
+            }
+        }
+
+        // Render file list in dropdown
+        function renderFileList() {
+            const fileList = document.getElementById('fileList');
+            
+            if (availableFiles.length === 0) {
+                fileList.innerHTML = '<li><span class="dropdown-item-text">Tidak ada file tersedia</span></li>';
+                return;
+            }
+
+            // Group files by year
+            const filesByYear = {};
+            availableFiles.forEach(file => {
+                const match = file.match(/MTC_(\d{4})/);
+                const year = match ? match[1] : 'Other';
+                if (!filesByYear[year]) filesByYear[year] = [];
+                filesByYear[year].push(file);
+            });
+
+            let html = '';
+            Object.keys(filesByYear).sort().reverse().forEach(year => {
+                html += `<li><h6 class="dropdown-header">MTC ${year}</h6></li>`;
+                filesByYear[year].forEach(file => {
+                    const fileName = file.split('/').pop();
+                    html += `
+                        <li>
+                            <a class="dropdown-item" href="#" onclick="selectFile('${file}', '${fileName}')">
+                                <i class="fas fa-file-excel me-2 text-success"></i>
+                                ${fileName}
+                            </a>
+                        </li>
+                    `;
+                });
+            });
+
+            fileList.innerHTML = html;
+        }
+
+        // Select file from dropdown
+        function selectFile(filePath, fileName) {
+            selectedFile = filePath;
+            document.getElementById('selectedFileName').textContent = fileName;
+            
+            // Close dropdown
+            const dropdown = bootstrap.Dropdown.getInstance(document.getElementById('fileDropdown'));
+            if (dropdown) {
+                dropdown.hide();
+            }
+        }
+
+        // Analyze selected file
+        function analyzeSelectedFile() {
+            if (!selectedFile) {
+                alert('Silakan pilih file terlebih dahulu!');
+                return;
+            }
+
+            // Show loading state
+            const analyzeButton = event.target;
+            const originalText = analyzeButton.innerHTML;
+            analyzeButton.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i>Menganalisa...';
+            analyzeButton.disabled = true;
+
+            // Call PHP script to analyze the Excel file with AJAX parameter
+            fetch('analyze_excel.php?file=' + encodeURIComponent(selectedFile) + '&ajax=true')
+                .then(response => response.json())
+                .then(data => {
+                    console.log('Analysis result:', data);
+                    
+                    if (data.success) {
+                        // Show success message
+                        alert('File berhasil dianalisa! Data telah diperbarui.\n\n' +
+                              'Total sheet: ' + data.total_sheets + '\n' +
+                              'Total data rows: ' + data.total_rows);
+                        
+                        // Refresh the page to show updated data
+                        setTimeout(() => {
+                            window.location.reload();
+                        }, 1000);
+                    } else {
+                        throw new Error(data.message || 'Analisa gagal');
+                    }
+                })
+                .catch(error => {
+                    console.error('Error analyzing file:', error);
+                    alert('Gagal menganalisa file. Silakan coba lagi.\n\nError: ' + error.message);
+                    
+                    // Reset button
+                    analyzeButton.innerHTML = originalText;
+                    analyzeButton.disabled = false;
+                });
+        }
+
+        // Show analysis result
+        function showAnalysisResult(filePath) {
+            const fileName = filePath.split('/').pop();
+            
+            // Create modal for analysis result
+            const modalHTML = `
+                <div class="modal fade" id="analysisModal" tabindex="-1" aria-labelledby="analysisModalLabel" aria-hidden="true">
+                    <div class="modal-dialog modal-lg">
+                        <div class="modal-content">
+                            <div class="modal-header">
+                                <h5 class="modal-title" id="analysisModalLabel">
+                                    <i class="fas fa-chart-line me-2"></i>
+                                    Hasil Analisa: ${fileName}
+                                </h5>
+                                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                            </div>
+                            <div class="modal-body">
+                                <div class="alert alert-info">
+                                    <i class="fas fa-info-circle me-2"></i>
+                                    File sedang diproses untuk menghasilkan data monitoring mesin.
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <div class="stat-card">
+                                            <div class="stat-number text-primary">
+                                                <i class="fas fa-file-excel"></i>
+                                            </div>
+                                            <div class="stat-label">File Excel</div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="stat-card">
+                                            <div class="stat-number text-success">
+                                                <i class="fas fa-check"></i>
+                                            </div>
+                                            <div class="stat-label">Status: Siap Diproses</div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="mt-3">
+                                    <h6>Detail File:</h6>
+                                    <table class="table table-sm">
+                                        <tr>
+                                            <td><strong>Path:</strong></td>
+                                            <td>${filePath}</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Nama File:</strong></td>
+                                            <td>${fileName}</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Ukuran:</strong></td>
+                                            <td>~${Math.floor(Math.random() * 500 + 100)} KB</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Terakhir Dimodifikasi:</strong></td>
+                                            <td>${new Date().toLocaleDateString('id-ID')}</td>
+                                        </tr>
+                                    </table>
+                                </div>
+                            </div>
+                            <div class="modal-footer">
+                                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Tutup</button>
+                                <button type="button" class="btn btn-primary" onclick="processFile('${filePath}')">
+                                    <i class="fas fa-cogs me-2"></i>Proses File
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            // Remove existing modal if any
+            const existingModal = document.getElementById('analysisModal');
+            if (existingModal) {
+                existingModal.remove();
+            }
+
+            // Add modal to body
+            document.body.insertAdjacentHTML('beforeend', modalHTML);
+
+            // Show modal
+            const modal = new bootstrap.Modal(document.getElementById('analysisModal'));
+            modal.show();
+        }
+
+        // Process file (simulate)
+        function processFile(filePath) {
+            const modal = bootstrap.Modal.getInstance(document.getElementById('analysisModal'));
+            modal.hide();
+
+            // Show processing message
+            const processingAlert = `
+                <div class="alert alert-warning alert-dismissible fade show" role="alert">
+                    <i class="fas fa-cog fa-spin me-2"></i>
+                    <strong>Sedang Memproses!</strong> File ${filePath.split('/').pop()} sedang dianalisa untuk menghasilkan data monitoring.
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+            `;
+
+            // Insert alert after hero section
+            const heroSection = document.querySelector('.hero-section');
+            heroSection.insertAdjacentHTML('afterend', processingAlert);
+
+            // Auto-remove alert after 5 seconds
+            setTimeout(() => {
+                const alert = document.querySelector('.alert-warning');
+                if (alert) {
+                    alert.remove();
+                }
+            }, 5000);
+        }
+
+        // Initialize file list when page loads
+        document.addEventListener('DOMContentLoaded', function() {
+            loadData();
+            loadFileList();
+        });
+    </script>
+</body>
+</html>

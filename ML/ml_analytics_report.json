@@ -1,0 +1,569 @@
+{
+    "metadata": {
+        "analysis_date": "2025-09-23 13:24:51",
+        "analyst": "MTC ML Analytics Engine",
+        "data_sources": [
+            "baseline_2024.json",
+            "ytd_2025.json"
+        ],
+        "analysis_type": "comprehensive_ml_analytics"
+    },
+    "executive_summary": {
+        "key_findings": [
+            "Overall productivity trend: decreasing",
+            "Quality trend: declining",
+            "Year-over-year WO change: -36.18%"
+        ],
+        "critical_metrics": {
+            "ytd_2025_total_wo": 2041,
+            "efficiency_change": "-1339.38%",
+            "anomalies_detected": 1
+        },
+        "top_recommendations": [
+            {
+                "category": "efficiency",
+                "priority": "high",
+                "recommendation": "Investigate increased downtime per DTC in 2025. Consider preventive maintenance optimization.",
+                "metrics": {
+                    "2024_avg": 14.94,
+                    "2025_avg": 46.78
+                }
+            },
+            {
+                "category": "productivity",
+                "priority": "medium",
+                "recommendation": "Monthly WO average has decreased. Review capacity utilization and demand patterns.",
+                "metrics": {
+                    "change": -126.2
+                }
+            }
+        ]
+    },
+    "detailed_insights": {
+        "comparison_analysis": {
+            "period_comparison": "Jan-Aug",
+            "wo_change": {
+                "2024": 3198,
+                "2025": 2041,
+                "change": -1157,
+                "change_percent": -36.18
+            },
+            "dtc_change": {
+                "2024": 2317,
+                "2025": 1044,
+                "change": -1273,
+                "change_percent": -54.94
+            },
+            "efficiency_change": {
+                "2024_avg_dt_per_dtc": 3.25,
+                "2025_avg_dt_per_dtc": 46.78,
+                "efficiency_improvement": -1339.38
+            }
+        },
+        "performance_trends": {
+            "productivity_trend": {
+                "direction": "decreasing",
+                "strength": "strong",
+                "confidence": "medium",
+                "change_percent": -33.09,
+                "avg_2024": 381.33,
+                "avg_2025": 255.13
+            },
+            "quality_trend": {
+                "direction": "declining",
+                "improvement_percent": -213.12,
+                "quality_2024": 14.94,
+                "quality_2025": 46.78
+            },
+            "consistency_trend": {
+                "direction": "improving",
+                "change": 27.58,
+                "consistency_2024": 61.02,
+                "consistency_2025": 88.6
+            }
+        },
+        "seasonal_patterns": {
+            "monthly_patterns": {
+                "1": {
+                    "month": 1,
+                    "month_name": "Januari",
+                    "wo_count": 404,
+                    "efficiency": 0,
+                    "year": 2024
+                },
+                "2": {
+                    "month": 2,
+                    "month_name": "Februari",
+                    "wo_count": 370,
+                    "efficiency": 0,
+                    "year": 2024
+                },
+                "3": {
+                    "month": 3,
+                    "month_name": "Maret",
+                    "wo_count": 354,
+                    "efficiency": 0,
+                    "year": 2024
+                },
+                "4": {
+                    "month": 4,
+                    "month_name": "April",
+                    "wo_count": 228,
+                    "efficiency": 0,
+                    "year": 2024
+                },
+                "5": {
+                    "month": 5,
+                    "month_name": "Mei",
+                    "wo_count": 326,
+                    "efficiency": 0,
+                    "year": 2024
+                },
+                "6": {
+                    "month": 6,
+                    "month_name": "Juni",
+                    "wo_count": 301,
+                    "efficiency": 0,
+                    "year": 2024
+                },
+                "7": {
+                    "month": 7,
+                    "month_name": "Juli",
+                    "wo_count": 854,
+                    "efficiency": 0,
+                    "year": 2024
+                },
+                "8": {
+                    "month": 8,
+                    "month_name": "Agustus",
+                    "wo_count": 361,
+                    "efficiency": 50.2,
+                    "year": 2024
+                },
+                "9": {
+                    "month": 9,
+                    "month_name": "September",
+                    "wo_count": 336,
+                    "efficiency": 48.84,
+                    "year": 2024
+                },
+                "10": {
+                    "month": 10,
+                    "month_name": "Oktober",
+                    "wo_count": 377,
+                    "efficiency": 58.86,
+                    "year": 2024
+                },
+                "11": {
+                    "month": 11,
+                    "month_name": "November",
+                    "wo_count": 331,
+                    "efficiency": 51.6,
+                    "year": 2024
+                },
+                "12": {
+                    "month": 12,
+                    "month_name": "Desember",
+                    "wo_count": 334,
+                    "efficiency": 61.95,
+                    "year": 2024
+                }
+            },
+            "seasonal_insights": {
+                "Q1": {
+                    "total_wo": 1128,
+                    "avg_efficiency": 0,
+                    "months_included": 3
+                },
+                "Q2": {
+                    "total_wo": 855,
+                    "avg_efficiency": 0,
+                    "months_included": 3
+                },
+                "Q3": {
+                    "total_wo": 1551,
+                    "avg_efficiency": 33.01,
+                    "months_included": 3
+                },
+                "Q4": {
+                    "total_wo": 1042,
+                    "avg_efficiency": 57.47,
+                    "months_included": 3
+                }
+            }
+        },
+        "predictive_analysis": {
+            "year_end_2025_forecast": {
+                "current_months": 8,
+                "remaining_months": 4,
+                "forecast_total_wo": 3062,
+                "forecast_total_dtc": 1566,
+                "forecast_method": "linear_extrapolation",
+                "assumptions": {
+                    "avg_wo_per_month": 255.13,
+                    "avg_dtc_per_month": 130.5
+                }
+            },
+            "trend_extrapolation": {
+                "wo_monthly_trend": -6.46,
+                "trend_direction": "decreasing",
+                "trend_strength": 6.46
+            },
+            "confidence_intervals": {
+                "wo_confidence_95": {
+                    "lower": 234.98,
+                    "upper": 275.28,
+                    "mean": 255.13
+                }
+            }
+        },
+        "efficiency_analysis": {
+            "efficiency_comparison": {
+                "2024_avg_dt_per_dtc": 14.94,
+                "2025_avg_dt_per_dtc": 46.78,
+                "efficiency_change_percent": -213.12
+            },
+            "efficiency_ranking": [
+                {
+                    "month": "Januari",
+                    "year": 2024,
+                    "efficiency": 0
+                },
+                {
+                    "month": "Februari",
+                    "year": 2024,
+                    "efficiency": 0
+                },
+                {
+                    "month": "Maret",
+                    "year": 2024,
+                    "efficiency": 0
+                },
+                {
+                    "month": "April",
+                    "year": 2024,
+                    "efficiency": 0
+                },
+                {
+                    "month": "Mei",
+                    "year": 2024,
+                    "efficiency": 0
+                },
+                {
+                    "month": "Juni",
+                    "year": 2024,
+                    "efficiency": 0
+                },
+                {
+                    "month": "Juli",
+                    "year": 2024,
+                    "efficiency": 0
+                },
+                {
+                    "month": "Januari",
+                    "year": 2025,
+                    "efficiency": 37.2
+                },
+                {
+                    "month": "Maret",
+                    "year": 2025,
+                    "efficiency": 38.03
+                },
+                {
+                    "month": "Mei",
+                    "year": 2025,
+                    "efficiency": 40.39
+                }
+            ]
+        },
+        "anomaly_detection": [
+            {
+                "type": "high_wo_volume",
+                "month": "Februari",
+                "year": 2025,
+                "value": 318,
+                "threshold": 313.29,
+                "severity": "moderate"
+            }
+        ],
+        "recommendations": [
+            {
+                "category": "efficiency",
+                "priority": "high",
+                "recommendation": "Investigate increased downtime per DTC in 2025. Consider preventive maintenance optimization.",
+                "metrics": {
+                    "2024_avg": 14.94,
+                    "2025_avg": 46.78
+                }
+            },
+            {
+                "category": "productivity",
+                "priority": "medium",
+                "recommendation": "Monthly WO average has decreased. Review capacity utilization and demand patterns.",
+                "metrics": {
+                    "change": -126.2
+                }
+            }
+        ]
+    },
+    "visualizations": {
+        "monthly_wo_chart": [
+            {
+                "month": 1,
+                "month_name": "Januari",
+                "year": 2024,
+                "wo_count": 404
+            },
+            {
+                "month": 2,
+                "month_name": "Februari",
+                "year": 2024,
+                "wo_count": 370
+            },
+            {
+                "month": 3,
+                "month_name": "Maret",
+                "year": 2024,
+                "wo_count": 354
+            },
+            {
+                "month": 4,
+                "month_name": "April",
+                "year": 2024,
+                "wo_count": 228
+            },
+            {
+                "month": 5,
+                "month_name": "Mei",
+                "year": 2024,
+                "wo_count": 326
+            },
+            {
+                "month": 6,
+                "month_name": "Juni",
+                "year": 2024,
+                "wo_count": 301
+            },
+            {
+                "month": 7,
+                "month_name": "Juli",
+                "year": 2024,
+                "wo_count": 854
+            },
+            {
+                "month": 8,
+                "month_name": "Agustus",
+                "year": 2024,
+                "wo_count": 361
+            },
+            {
+                "month": 9,
+                "month_name": "September",
+                "year": 2024,
+                "wo_count": 336
+            },
+            {
+                "month": 10,
+                "month_name": "Oktober",
+                "year": 2024,
+                "wo_count": 377
+            },
+            {
+                "month": 11,
+                "month_name": "November",
+                "year": 2024,
+                "wo_count": 331
+            },
+            {
+                "month": 12,
+                "month_name": "Desember",
+                "year": 2024,
+                "wo_count": 334
+            },
+            {
+                "month": 1,
+                "month_name": "Januari",
+                "year": 2025,
+                "wo_count": 266
+            },
+            {
+                "month": 2,
+                "month_name": "Februari",
+                "year": 2025,
+                "wo_count": 318
+            },
+            {
+                "month": 3,
+                "month_name": "Maret",
+                "year": 2025,
+                "wo_count": 223
+            },
+            {
+                "month": 4,
+                "month_name": "April",
+                "year": 2025,
+                "wo_count": 243
+            },
+            {
+                "month": 5,
+                "month_name": "Mei",
+                "year": 2025,
+                "wo_count": 277
+            },
+            {
+                "month": 6,
+                "month_name": "Juni",
+                "year": 2025,
+                "wo_count": 241
+            },
+            {
+                "month": 7,
+                "month_name": "Juli",
+                "year": 2025,
+                "wo_count": 245
+            },
+            {
+                "month": 8,
+                "month_name": "Agustus",
+                "year": 2025,
+                "wo_count": 228
+            }
+        ],
+        "efficiency_trend_chart": [
+            {
+                "month": 1,
+                "month_name": "Januari",
+                "year": 2024,
+                "efficiency": 0
+            },
+            {
+                "month": 2,
+                "month_name": "Februari",
+                "year": 2024,
+                "efficiency": 0
+            },
+            {
+                "month": 3,
+                "month_name": "Maret",
+                "year": 2024,
+                "efficiency": 0
+            },
+            {
+                "month": 4,
+                "month_name": "April",
+                "year": 2024,
+                "efficiency": 0
+            },
+            {
+                "month": 5,
+                "month_name": "Mei",
+                "year": 2024,
+                "efficiency": 0
+            },
+            {
+                "month": 6,
+                "month_name": "Juni",
+                "year": 2024,
+                "efficiency": 0
+            },
+            {
+                "month": 7,
+                "month_name": "Juli",
+                "year": 2024,
+                "efficiency": 0
+            },
+            {
+                "month": 8,
+                "month_name": "Agustus",
+                "year": 2024,
+                "efficiency": 50.2
+            },
+            {
+                "month": 9,
+                "month_name": "September",
+                "year": 2024,
+                "efficiency": 48.84
+            },
+            {
+                "month": 10,
+                "month_name": "Oktober",
+                "year": 2024,
+                "efficiency": 58.86
+            },
+            {
+                "month": 11,
+                "month_name": "November",
+                "year": 2024,
+                "efficiency": 51.6
+            },
+            {
+                "month": 12,
+                "month_name": "Desember",
+                "year": 2024,
+                "efficiency": 61.95
+            },
+            {
+                "month": 1,
+                "month_name": "Januari",
+                "year": 2025,
+                "efficiency": 37.2
+            },
+            {
+                "month": 2,
+                "month_name": "Februari",
+                "year": 2025,
+                "efficiency": 52.24
+            },
+            {
+                "month": 3,
+                "month_name": "Maret",
+                "year": 2025,
+                "efficiency": 38.03
+            },
+            {
+                "month": 4,
+                "month_name": "April",
+                "year": 2025,
+                "efficiency": 42.46
+            },
+            {
+                "month": 5,
+                "month_name": "Mei",
+                "year": 2025,
+                "efficiency": 40.39
+            },
+            {
+                "month": 6,
+                "month_name": "Juni",
+                "year": 2025,
+                "efficiency": 54.7
+            },
+            {
+                "month": 7,
+                "month_name": "Juli",
+                "year": 2025,
+                "efficiency": 49.17
+            },
+            {
+                "month": 8,
+                "month_name": "Agustus",
+                "year": 2025,
+                "efficiency": 60.67
+            }
+        ],
+        "comparison_dashboard": {
+            "total_wo": {
+                "2024": 4576,
+                "2025_ytd": 2041
+            },
+            "efficiency": {
+                "2024": 14.94,
+                "2025_ytd": 46.78
+            },
+            "consistency": {
+                "2024": 61.02,
+                "2025_ytd": 88.6
+            }
+        }
+    }
+}

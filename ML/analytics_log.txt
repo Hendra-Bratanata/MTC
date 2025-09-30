@@ -1,0 +1,68 @@
+[2025-09-23 11:20:18] Checking system requirements...
+[2025-09-23 11:20:18] PHP version >= 7.0: ✓ OK
+[2025-09-23 11:20:18] JSON extension: ✓ OK
+[2025-09-23 11:20:18] File write permissions: ✓ OK
+[2025-09-23 11:20:18] JSON output directory: ✓ OK
+[2025-09-23 11:20:18] All system requirements satisfied
+[2025-09-23 11:20:18] === MTC Analytics Pipeline Started ===
+[2025-09-23 11:20:18] Start time: 2025-09-23 11:20:18
+[2025-09-23 11:20:18] Step 1: Running JSON Rekap...
+[2025-09-23 11:20:18] Running script: rekap_json_improved.php
+[2025-09-23 11:20:18] Script output: Starting Enhanced JSON rekap process...
+==================================================
+Found 20 JSON files
+Found data for 2 years: 2024, 2025
+
+Processing year 2024 with 12 files...
+✓ Generated baseline_2024.json
+  - Type: BASELINE
+  - Months: 12/12 (100%)
+  - Total WO: 4576
+  - Total DTC: 2986
+  - Avg DT per DTC: 14.94
+------------------------------
+Processing year 2025 with 8 files...
+✓ Generated ytd_2025.json
+  - Type: YTD
+  - Months: 8/12 (66.7%)
+  - Total WO: 2041
+  - Total DTC: 1044
+  - Avg DT per DTC: 46.78
+------------------------------
+Process completed successfully!
+[2025-09-23 11:20:18] Script completed: rekap_json_improved.php
+[2025-09-23 11:20:18] Step 2: Running ML Analytics...
+[2025-09-23 11:20:18] Running script: ml_analytics.php
+[2025-09-23 11:20:18] Script output: Starting ML Analytics for MTC Data...
+============================================================
+✓ ML Analytics completed!
+✓ Report saved to: ml_analytics_report.json
+
+============================================================
+ML ANALYTICS SUMMARY
+============================================================
+YEAR-OVER-YEAR COMPARISON:
+- WO Change: -36.18%
+- DTC Change: -54.94%
+- Efficiency Change: -1339.38%
+
+PERFORMANCE TRENDS:
+- Productivity: decreasing
+- Quality: declining
+- Consistency: improving
+
+PREDICTIONS:
+- Forecast Total WO 2025: 3062
+- Forecast Total DTC 2025: 1566
+
+ANOMALIES DETECTED: 1
+RECOMMENDATIONS: 2
+
+✓ Detailed report saved to: ml_analytics_report.json
+[2025-09-23 11:20:18] Script completed: ml_analytics.php
+[2025-09-23 11:20:18] Step 3: Generating summary report...
+[2025-09-23 11:20:18] Comprehensive summary saved to: comprehensive_summary.json
+[2025-09-23 11:20:18] Step 4: Updating dashboard data...
+[2025-09-23 11:20:18] Dashboard data updated: dashboard_data.js
+[2025-09-23 11:20:18] === Analytics Pipeline Completed Successfully ===
+[2025-09-23 11:20:18] End time: 2025-09-23 11:20:18

@@ -1,0 +1,294 @@
+{
+    "report_metadata": {
+        "generated_at": "2025-09-23 11:20:18",
+        "report_type": "comprehensive_summary",
+        "data_period": {
+            "baseline_year": 2024,
+            "ytd_year": 2025,
+            "ytd_months": 8
+        },
+        "files_analyzed": {
+            "total_json_files": 20,
+            "baseline_files": 12,
+            "ytd_files": 8
+        }
+    },
+    "executive_dashboard": {
+        "key_metrics": {
+            "total_wo_2025": 2041,
+            "total_dtc_2025": 1044,
+            "avg_dt_per_dtc_2025": 46.78,
+            "data_completeness": "66.67%",
+            "forecast_wo_2025": 3062
+        },
+        "performance_status": {
+            "productivity": "decreasing",
+            "quality": "declining",
+            "consistency": "improving"
+        },
+        "critical_alerts": {
+            "efficiency_decline": true,
+            "productivity_decline": true,
+            "anomalies_detected": true
+        }
+    },
+    "detailed_analysis": {
+        "year_over_year_comparison": {
+            "period_comparison": "Jan-Aug",
+            "wo_change": {
+                "2024": 3198,
+                "2025": 2041,
+                "change": -1157,
+                "change_percent": -36.18
+            },
+            "dtc_change": {
+                "2024": 2317,
+                "2025": 1044,
+                "change": -1273,
+                "change_percent": -54.94
+            },
+            "efficiency_change": {
+                "2024_avg_dt_per_dtc": 3.25,
+                "2025_avg_dt_per_dtc": 46.78,
+                "efficiency_improvement": -1339.38
+            }
+        },
+        "trend_analysis": {
+            "productivity_trend": {
+                "direction": "decreasing",
+                "strength": "strong",
+                "confidence": "medium",
+                "change_percent": -33.09,
+                "avg_2024": 381.33,
+                "avg_2025": 255.13
+            },
+            "quality_trend": {
+                "direction": "declining",
+                "improvement_percent": -213.12,
+                "quality_2024": 14.94,
+                "quality_2025": 46.78
+            },
+            "consistency_trend": {
+                "direction": "improving",
+                "change": 27.58,
+                "consistency_2024": 61.02,
+                "consistency_2025": 88.6
+            }
+        },
+        "seasonal_insights": {
+            "monthly_patterns": {
+                "1": {
+                    "month": 1,
+                    "month_name": "Januari",
+                    "wo_count": 404,
+                    "efficiency": 0,
+                    "year": 2024
+                },
+                "2": {
+                    "month": 2,
+                    "month_name": "Februari",
+                    "wo_count": 370,
+                    "efficiency": 0,
+                    "year": 2024
+                },
+                "3": {
+                    "month": 3,
+                    "month_name": "Maret",
+                    "wo_count": 354,
+                    "efficiency": 0,
+                    "year": 2024
+                },
+                "4": {
+                    "month": 4,
+                    "month_name": "April",
+                    "wo_count": 228,
+                    "efficiency": 0,
+                    "year": 2024
+                },
+                "5": {
+                    "month": 5,
+                    "month_name": "Mei",
+                    "wo_count": 326,
+                    "efficiency": 0,
+                    "year": 2024
+                },
+                "6": {
+                    "month": 6,
+                    "month_name": "Juni",
+                    "wo_count": 301,
+                    "efficiency": 0,
+                    "year": 2024
+                },
+                "7": {
+                    "month": 7,
+                    "month_name": "Juli",
+                    "wo_count": 854,
+                    "efficiency": 0,
+                    "year": 2024
+                },
+                "8": {
+                    "month": 8,
+                    "month_name": "Agustus",
+                    "wo_count": 361,
+                    "efficiency": 50.2,
+                    "year": 2024
+                },
+                "9": {
+                    "month": 9,
+                    "month_name": "September",
+                    "wo_count": 336,
+                    "efficiency": 48.84,
+                    "year": 2024
+                },
+                "10": {
+                    "month": 10,
+                    "month_name": "Oktober",
+                    "wo_count": 377,
+                    "efficiency": 58.86,
+                    "year": 2024
+                },
+                "11": {
+                    "month": 11,
+                    "month_name": "November",
+                    "wo_count": 331,
+                    "efficiency": 51.6,
+                    "year": 2024
+                },
+                "12": {
+                    "month": 12,
+                    "month_name": "Desember",
+                    "wo_count": 334,
+                    "efficiency": 61.95,
+                    "year": 2024
+                }
+            },
+            "seasonal_insights": {
+                "Q1": {
+                    "total_wo": 1128,
+                    "avg_efficiency": 0,
+                    "months_included": 3
+                },
+                "Q2": {
+                    "total_wo": 855,
+                    "avg_efficiency": 0,
+                    "months_included": 3
+                },
+                "Q3": {
+                    "total_wo": 1551,
+                    "avg_efficiency": 33.01,
+                    "months_included": 3
+                },
+                "Q4": {
+                    "total_wo": 1042,
+                    "avg_efficiency": 57.47,
+                    "months_included": 3
+                }
+            }
+        },
+        "predictions": {
+            "year_end_2025_forecast": {
+                "current_months": 8,
+                "remaining_months": 4,
+                "forecast_total_wo": 3062,
+                "forecast_total_dtc": 1566,
+                "forecast_method": "linear_extrapolation",
+                "assumptions": {
+                    "avg_wo_per_month": 255.13,
+                    "avg_dtc_per_month": 130.5
+                }
+            },
+            "trend_extrapolation": {
+                "wo_monthly_trend": -6.46,
+                "trend_direction": "decreasing",
+                "trend_strength": 6.46
+            },
+            "confidence_intervals": {
+                "wo_confidence_95": {
+                    "lower": 234.98,
+                    "upper": 275.28,
+                    "mean": 255.13
+                }
+            }
+        }
+    },
+    "actionable_insights": {
+        "top_recommendations": [
+            {
+                "category": "efficiency",
+                "priority": "high",
+                "recommendation": "Investigate increased downtime per DTC in 2025. Consider preventive maintenance optimization.",
+                "metrics": {
+                    "2024_avg": 14.94,
+                    "2025_avg": 46.78
+                }
+            },
+            {
+                "category": "productivity",
+                "priority": "medium",
+                "recommendation": "Monthly WO average has decreased. Review capacity utilization and demand patterns.",
+                "metrics": {
+                    "change": -126.2
+                }
+            }
+        ],
+        "priority_actions": [
+            {
+                "priority": "CRITICAL",
+                "action": "Immediate maintenance process review required",
+                "description": "Efficiency has declined significantly. Implement emergency maintenance protocol.",
+                "timeline": "Within 24 hours",
+                "owner": "Maintenance Team Lead"
+            },
+            {
+                "priority": "HIGH",
+                "action": "Productivity analysis and optimization",
+                "description": "Analyze capacity utilization and implement improvement measures.",
+                "timeline": "Within 1 week",
+                "owner": "Operations Manager"
+            }
+        ],
+        "monitoring_kpis": {
+            "primary_kpis": [
+                {
+                    "name": "Monthly WO Target",
+                    "current_avg": 255.13,
+                    "target": 381.33,
+                    "status": "below_target"
+                },
+                {
+                    "name": "DT per DTC Efficiency",
+                    "current": 46.78,
+                    "target": 14.94,
+                    "status": "needs_attention"
+                }
+            ],
+            "secondary_kpis": [
+                {
+                    "name": "Process Consistency",
+                    "current": 88.6,
+                    "target": 85,
+                    "status": "excellent"
+                }
+            ]
+        }
+    },
+    "data_quality_assessment": {
+        "baseline_quality": {
+            "completeness": 100,
+            "consistency": 100,
+            "validity": 100,
+            "issues": []
+        },
+        "ytd_quality": {
+            "completeness": 100,
+            "consistency": 100,
+            "validity": 100,
+            "issues": []
+        },
+        "overall_score": {
+            "baseline_2024": 100,
+            "ytd_2025": 100,
+            "overall_trend": "improving"
+        }
+    }
+}

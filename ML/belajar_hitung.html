@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Belajar Menghitung untuk Anak-anak</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Comic Sans MS', cursive, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: #333;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            background: rgba(255, 255, 255, 0.9);
+            padding: 20px;
+            border-radius: 20px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        }
+
+        .header h1 {
+            color: #ff6b6b;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .header p {
+            color: #666;
+            font-size: 1.2em;
+        }
+
+        .menu {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .menu-item {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .menu-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        .menu-item h3 {
+            color: #4ecdc4;
+            margin-bottom: 10px;
+            font-size: 1.3em;
+        }
+
+        .menu-item .icon {
+            font-size: 3em;
+            margin-bottom: 10px;
+        }
+
+        .content-area {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            min-height: 400px;
+        }
+
+        .activity {
+            display: none;
+        }
+
+        .activity.active {
+            display: block;
+        }
+
+        .counting-display {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .number-card {
+            width: 80px;
+            height: 80px;
+            background: #ff6b6b;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 15px;
+            font-size: 2em;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .number-card:hover {
+            transform: scale(1.1);
+            background: #ff5252;
+        }
+
+        .object-display {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 20px 0;
+        }
+
+        .object {
+            width: 50px;
+            height: 50px;
+            background: #4ecdc4;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5em;
+            color: white;
+            animation: bounce 0.5s ease-in-out;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {
+                transform: translateY(0);
+            }
+            40% {
+                transform: translateY(-10px);
+            }
+            60% {
+                transform: translateY(-5px);
+            }
+        }
+
+        .controls {
+            text-align: center;
+            margin: 20px 0;
+        }
+
+        .btn {
+            background: #45b7d1;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 25px;
+            font-size: 1.1em;
+            cursor: pointer;
+            margin: 0 10px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .btn:hover {
+            background: #3498db;
+            transform: translateY(-2px);
+        }
+
+        .question {
+            text-align: center;
+            font-size: 1.5em;
+            color: #333;
+            margin: 20px 0;
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 10px;
+        }
+
+        .answer-input {
+            text-align: center;
+            margin: 20px 0;
+        }
+
+        .answer-input input {
+            padding: 10px;
+            font-size: 1.2em;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            width: 100px;
+            text-align: center;
+        }
+
+        .feedback {
+            text-align: center;
+            font-size: 1.3em;
+            margin: 20px 0;
+            padding: 15px;
+            border-radius: 10px;
+            font-weight: bold;
+        }
+
+        .feedback.correct {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        .feedback.incorrect {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+
+        .score {
+            text-align: center;
+            font-size: 1.2em;
+            color: #333;
+            margin: 20px 0;
+            background: #fff3cd;
+            padding: 10px;
+            border-radius: 10px;
+            border: 1px solid #ffeaa7;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 10px;
+            }
+            
+            .header h1 {
+                font-size: 2em;
+            }
+            
+            .menu {
+                grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            }
+            
+            .number-card {
+                width: 60px;
+                height: 60px;
+                font-size: 1.5em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🎯 Belajar Menghitung 🎯</h1>
+            <p>Mari belajar matematika dengan seru dan menyenangkan!</p>
+        </div>
+
+        <div class="menu">
+            <div class="menu-item" onclick="showActivity('counting')">
+                <div class="icon">🔢</div>
+                <h3>Hitung Angka</h3>
+                <p>Belajar menghitung dari 1-10</p>
+            </div>
+            <div class="menu-item" onclick="showActivity('objects')">
+                <div class="icon">🍎</div>
+                <h3>Hitung Benda</h3>
+                <p>Menghitung jumlah benda</p>
+            </div>
+            <div class="menu-item" onclick="showActivity('quiz')">
+                <div class="icon">❓</div>
+                <h3>Kuis Hitungan</h3>
+                <p>Tes kemampuan berhitungmu</p>
+            </div>
+            <div class="menu-item" onclick="showActivity('addition')">
+                <div class="icon">➕</div>
+                <h3>Penjumlahan</h3>
+                <p>Belajar operasi penjumlahan</p>
+            </div>
+        </div>
+
+        <div class="content-area">
+            <!-- Activity 1: Counting Numbers -->
+            <div id="counting" class="activity">
+                <h2 style="text-align: center; color: #ff6b6b; margin-bottom: 20px;">🔢 Belajar Menghitung Angka</h2>
+                <div class="counting-display" id="numberDisplay"></div>
+                <div class="controls">
+                    <button class="btn" onclick="showNumbers(1, 10)">1-10</button>
+                    <button class="btn" onclick="showNumbers(11, 20)">11-20</button>
+                    <button class="btn" onclick="countWithVoice()">Hitung Bersama Suara</button>
+                </div>
+                <div class="question" id="countingQuestion">Klik tombol di atas untuk mulai belajar!</div>
+            </div>
+
+            <!-- Activity 2: Counting Objects -->
+            <div id="objects" class="activity">
+                <h2 style="text-align: center; color: #4ecdc4; margin-bottom: 20px;">🍎 Hitung Jumlah Benda</h2>
+                <div class="question" id="objectQuestion">Berapa jumlah benda di bawah ini?</div>
+                <div class="object-display" id="objectDisplay"></div>
+                <div class="answer-input">
+                    <input type="number" id="objectAnswer" placeholder="Jawaban">
+                    <button class="btn" onclick="checkObjectAnswer()">Cek Jawaban</button>
+                </div>
+                <div class="feedback" id="objectFeedback"></div>
+                <div class="controls">
+                    <button class="btn" onclick="generateObjects()">Benda Baru</button>
+                </div>
+            </div>
+
+            <!-- Activity 3: Math Quiz -->
+            <div id="quiz" class="activity">
+                <h2 style="text-align: center; color: #45b7d1; margin-bottom: 20px;">❓ Kuis Hitungan</h2>
+                <div class="score" id="quizScore">Skor: 0</div>
+                <div class="question" id="quizQuestion"></div>
+                <div class="answer-input">
+                    <input type="number" id="quizAnswer" placeholder="Jawaban">
+                    <button class="btn" onclick="checkQuizAnswer()">Cek Jawaban</button>
+                </div>
+                <div class="feedback" id="quizFeedback"></div>
+                <div class="controls">
+                    <button class="btn" onclick="generateQuiz()">Soal Baru</button>
+                </div>
+            </div>
+
+            <!-- Activity 4: Addition -->
+            <div id="addition" class="activity">
+                <h2 style="text-align: center; color: #9b59b6; margin-bottom: 20px;">➕ Belajar Penjumlahan</h2>
+                <div class="question" id="additionQuestion"></div>
+                <div style="display: flex; justify-content: center; align-items: center; gap: 20px; margin: 20px 0;">
+                    <div class="object-display" id="additionDisplay1"></div>
+                    <div style="font-size: 2em;">+</div>
+                    <div class="object-display" id="additionDisplay2"></div>
+                    <div style="font-size: 2em;">=</div>
+                    <div class="object-display" id="additionDisplayResult"></div>
+                </div>
+                <div class="answer-input">
+                    <input type="number" id="additionAnswer" placeholder="Hasil">
+                    <button class="btn" onclick="checkAdditionAnswer()">Cek Jawaban</button>
+                </div>
+                <div class="feedback" id="additionFeedback"></div>
+                <div class="controls">
+                    <button class="btn" onclick="generateAddition()">Soal Baru</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentActivity = 'counting';
+        let quizScore = 0;
+        let currentObjectCount = 0;
+        let currentQuizAnswer = 0;
+        let currentAdditionAnswer = 0;
+
+        // Show specific activity
+        function showActivity(activityId) {
+            // Hide all activities
+            document.querySelectorAll('.activity').forEach(activity => {
+                activity.classList.remove('active');
+            });
+            
+            // Show selected activity
+            document.getElementById(activityId).classList.add('active');
+            currentActivity = activityId;
+            
+            // Initialize activity
+            switch(activityId) {
+                case 'counting':
+                    showNumbers(1, 10);
+                    break;
+                case 'objects':
+                    generateObjects();
+                    break;
+                case 'quiz':
+                    generateQuiz();
+                    break;
+                case 'addition':
+                    generateAddition();
+                    break;
+            }
+        }
+
+        // Show numbers in cards
+        function showNumbers(start, end) {
+            const display = document.getElementById('numberDisplay');
+            const question = document.getElementById('countingQuestion');
+            
+            display.innerHTML = '';
+            
+            for(let i = start; i <= end; i++) {
+                const card = document.createElement('div');
+                card.className = 'number-card';
+                card.textContent = i;
+                card.onclick = () => speakNumber(i);
+                display.appendChild(card);
+            }
+            
+            question.textContent = `Klik pada angka untuk mendengar cara membacanya!`;
+        }
+
+        // Speak number (using Web Speech API)
+        function speakNumber(number) {
+            if ('speechSynthesis' in window) {
+                const utterance = new SpeechSynthesisUtterance(number.toString());
+                utterance.lang = 'id-ID';
+                utterance.rate = 0.8;
+                speechSynthesis.speak(utterance);
+            }
+        }
+
+        // Count with voice
+        function countWithVoice() {
+            if ('speechSynthesis' in window) {
+                for(let i = 1; i <= 10; i++) {
+                    setTimeout(() => {
+                        const utterance = new SpeechSynthesisUtterance(i.toString());
+                        utterance.lang = 'id-ID';
+                        utterance.rate = 0.8;
+                        speechSynthesis.speak(utterance);
+                        
+                        // Highlight current number
+                        document.querySelectorAll('.number-card').forEach(card => {
+                            card.style.background = card.textContent == i ? '#ff5252' : '#ff6b6b';
+                        });
+                    }, i * 1000);
+                }
+            }
+        }
+
+        // Generate random objects
+        function generateObjects() {
+            const display = document.getElementById('objectDisplay');
+            const feedback = document.getElementById('objectFeedback');
+            const answerInput = document.getElementById('objectAnswer');
+            
+            display.innerHTML = '';
+            feedback.textContent = '';
+            feedback.className = 'feedback';
+            answerInput.value = '';
+            
+            currentObjectCount = Math.floor(Math.random() * 10) + 1;
+            const objects = ['🍎', '🍌', '🍇', '🍓', '🍊', '🥕', '🌟', '🎈', '🎨', '🎯'];
+            const selectedObject = objects[Math.floor(Math.random() * objects.length)];
+            
+            for(let i = 0; i < currentObjectCount; i++) {
+                const obj = document.createElement('div');
+                obj.className = 'object';
+                obj.textContent = selectedObject;
+                obj.style.animationDelay = `${i * 0.1}s`;
+                display.appendChild(obj);
+            }
+        }
+
+        // Check object counting answer
+        function checkObjectAnswer() {
+            const userAnswer = parseInt(document.getElementById('objectAnswer').value);
+            const feedback = document.getElementById('objectFeedback');
+            
+            if(userAnswer === currentObjectCount) {
+                feedback.textContent = '🎉 Benar! Jawabanmu tepat!';
+                feedback.className = 'feedback correct';
+            } else {
+                feedback.textContent = `❌ Salah! Jawaban yang benar adalah ${currentObjectCount}`;
+                feedback.className = 'feedback incorrect';
+            }
+        }
+
+        // Generate math quiz
+        function generateQuiz() {
+            const question = document.getElementById('quizQuestion');
+            const feedback = document.getElementById('quizFeedback');
+            const answerInput = document.getElementById('quizAnswer');
+            
+            feedback.textContent = '';
+            feedback.className = 'feedback';
+            answerInput.value = '';
+            
+            const operations = ['+', '-', '×'];
+            const operation = operations[Math.floor(Math.random() * operations.length)];
+            let num1, num2;
+            
+            switch(operation) {
+                case '+':
+                    num1 = Math.floor(Math.random() * 20) + 1;
+                    num2 = Math.floor(Math.random() * 20) + 1;
+                    currentQuizAnswer = num1 + num2;
+                    break;
+                case '-':
+                    num1 = Math.floor(Math.random() * 20) + 10;
+                    num2 = Math.floor(Math.random() * num1) + 1;
+                    currentQuizAnswer = num1 - num2;
+                    break;
+                case '×':
+                    num1 = Math.floor(Math.random() * 10) + 1;
+                    num2 = Math.floor(Math.random() * 10) + 1;
+                    currentQuizAnswer = num1 * num2;
+                    break;
+            }
+            
+            question.textContent = `Berapa hasil dari ${num1} ${operation} ${num2}?`;
+        }
+
+        // Check quiz answer
+        function checkQuizAnswer() {
+            const userAnswer = parseInt(document.getElementById('quizAnswer').value);
+            const feedback = document.getElementById('quizFeedback');
+            const scoreDisplay = document.getElementById('quizScore');
+            
+            if(userAnswer === currentQuizAnswer) {
+                feedback.textContent = '🎉 Benar! Kamu hebat!';
+                feedback.className = 'feedback correct';
+                quizScore += 10;
+            } else {
+                feedback.textContent = `❌ Salah! Jawaban yang benar adalah ${currentQuizAnswer}`;
+                feedback.className = 'feedback incorrect';
+                quizScore = Math.max(0, quizScore - 5);
+            }
+            
+            scoreDisplay.textContent = `Skor: ${quizScore}`;
+        }
+
+        // Generate addition problem
+        function generateAddition() {
+            const question = document.getElementById('additionQuestion');
+            const feedback = document.getElementById('additionFeedback');
+            const answerInput = document.getElementById('additionAnswer');
+            
+            feedback.textContent = '';
+            feedback.className = 'feedback';
+            answerInput.value = '';
+            
+            const num1 = Math.floor(Math.random() * 5) + 1;
+            const num2 = Math.floor(Math.random() * 5) + 1;
+            currentAdditionAnswer = num1 + num2;
+            
+            question.textContent = `Hitunglah: ${num1} + ${num2} = ?`;
+            
+            // Display objects for first number
+            const display1 = document.getElementById('additionDisplay1');
+            display1.innerHTML = '';
+            for(let i = 0; i < num1; i++) {
+                const obj = document.createElement('div');
+                obj.className = 'object';
+                obj.textContent = '🍎';
+                obj.style.animationDelay = `${i * 0.1}s`;
+                display1.appendChild(obj);
+            }
+            
+            // Display objects for second number
+            const display2 = document.getElementById('additionDisplay2');
+            display2.innerHTML = '';
+            for(let i = 0; i < num2; i++) {
+                const obj = document.createElement('div');
+                obj.className = 'object';
+                obj.textContent = '🍌';
+                obj.style.animationDelay = `${i * 0.1}s`;
+                display2.appendChild(obj);
+            }
+            
+            // Display result area
+            const displayResult = document.getElementById('additionDisplayResult');
+            displayResult.innerHTML = '';
+            for(let i = 0; i < currentAdditionAnswer; i++) {
+                const obj = document.createElement('div');
+                obj.className = 'object';
+                obj.textContent = i < num1 ? '🍎' : '🍌';
+                obj.style.animationDelay = `${i * 0.1}s`;
+                displayResult.appendChild(obj);
+            }
+        }
+
+        // Check addition answer
+        function checkAdditionAnswer() {
+            const userAnswer = parseInt(document.getElementById('additionAnswer').value);
+            const feedback = document.getElementById('additionFeedback');
+            
+            if(userAnswer === currentAdditionAnswer) {
+                feedback.textContent = '🎉 Benar! Kamu pintar berhitung!';
+                feedback.className = 'feedback correct';
+            } else {
+                feedback.textContent = `❌ Salah! Jawaban yang benar adalah ${currentAdditionAnswer}`;
+                feedback.className = 'feedback incorrect';
+            }
+        }
+
+        // Initialize with counting activity
+        document.addEventListener('DOMContentLoaded', function() {
+            showActivity('counting');
+        });
+    </script>
+</body>
+</html>
